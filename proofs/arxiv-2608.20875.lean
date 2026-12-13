@@ -268,67 +268,10 @@ private lemma frobSq_lyap_sym_eq (S : Matrix (Fin 7) (Fin 7) ℝ) (hS : S.transp
         push_cast
         rfl
 
-private lemma dd_row_0 : (∑ b ∈ Finset.univ.erase (0 : Fin 28), |E_int 0 b|) ≤ E_int 0 0 := by decide
-private lemma dd_row_1 : (∑ b ∈ Finset.univ.erase (1 : Fin 28), |E_int 1 b|) ≤ E_int 1 1 := by decide
-private lemma dd_row_2 : (∑ b ∈ Finset.univ.erase (2 : Fin 28), |E_int 2 b|) ≤ E_int 2 2 := by decide
-private lemma dd_row_3 : (∑ b ∈ Finset.univ.erase (3 : Fin 28), |E_int 3 b|) ≤ E_int 3 3 := by decide
-private lemma dd_row_4 : (∑ b ∈ Finset.univ.erase (4 : Fin 28), |E_int 4 b|) ≤ E_int 4 4 := by decide
-private lemma dd_row_5 : (∑ b ∈ Finset.univ.erase (5 : Fin 28), |E_int 5 b|) ≤ E_int 5 5 := by decide
-private lemma dd_row_6 : (∑ b ∈ Finset.univ.erase (6 : Fin 28), |E_int 6 b|) ≤ E_int 6 6 := by decide
-private lemma dd_row_7 : (∑ b ∈ Finset.univ.erase (7 : Fin 28), |E_int 7 b|) ≤ E_int 7 7 := by decide
-private lemma dd_row_8 : (∑ b ∈ Finset.univ.erase (8 : Fin 28), |E_int 8 b|) ≤ E_int 8 8 := by decide
-private lemma dd_row_9 : (∑ b ∈ Finset.univ.erase (9 : Fin 28), |E_int 9 b|) ≤ E_int 9 9 := by decide
-private lemma dd_row_10 : (∑ b ∈ Finset.univ.erase (10 : Fin 28), |E_int 10 b|) ≤ E_int 10 10 := by decide
-private lemma dd_row_11 : (∑ b ∈ Finset.univ.erase (11 : Fin 28), |E_int 11 b|) ≤ E_int 11 11 := by decide
-private lemma dd_row_12 : (∑ b ∈ Finset.univ.erase (12 : Fin 28), |E_int 12 b|) ≤ E_int 12 12 := by decide
-private lemma dd_row_13 : (∑ b ∈ Finset.univ.erase (13 : Fin 28), |E_int 13 b|) ≤ E_int 13 13 := by decide
-private lemma dd_row_14 : (∑ b ∈ Finset.univ.erase (14 : Fin 28), |E_int 14 b|) ≤ E_int 14 14 := by decide
-private lemma dd_row_15 : (∑ b ∈ Finset.univ.erase (15 : Fin 28), |E_int 15 b|) ≤ E_int 15 15 := by decide
-private lemma dd_row_16 : (∑ b ∈ Finset.univ.erase (16 : Fin 28), |E_int 16 b|) ≤ E_int 16 16 := by decide
-private lemma dd_row_17 : (∑ b ∈ Finset.univ.erase (17 : Fin 28), |E_int 17 b|) ≤ E_int 17 17 := by decide
-private lemma dd_row_18 : (∑ b ∈ Finset.univ.erase (18 : Fin 28), |E_int 18 b|) ≤ E_int 18 18 := by decide
-private lemma dd_row_19 : (∑ b ∈ Finset.univ.erase (19 : Fin 28), |E_int 19 b|) ≤ E_int 19 19 := by decide
-private lemma dd_row_20 : (∑ b ∈ Finset.univ.erase (20 : Fin 28), |E_int 20 b|) ≤ E_int 20 20 := by decide
-private lemma dd_row_21 : (∑ b ∈ Finset.univ.erase (21 : Fin 28), |E_int 21 b|) ≤ E_int 21 21 := by decide
-private lemma dd_row_22 : (∑ b ∈ Finset.univ.erase (22 : Fin 28), |E_int 22 b|) ≤ E_int 22 22 := by decide
-private lemma dd_row_23 : (∑ b ∈ Finset.univ.erase (23 : Fin 28), |E_int 23 b|) ≤ E_int 23 23 := by decide
-private lemma dd_row_24 : (∑ b ∈ Finset.univ.erase (24 : Fin 28), |E_int 24 b|) ≤ E_int 24 24 := by decide
-private lemma dd_row_25 : (∑ b ∈ Finset.univ.erase (25 : Fin 28), |E_int 25 b|) ≤ E_int 25 25 := by decide
-private lemma dd_row_26 : (∑ b ∈ Finset.univ.erase (26 : Fin 28), |E_int 26 b|) ≤ E_int 26 26 := by decide
-private lemma dd_row_27 : (∑ b ∈ Finset.univ.erase (27 : Fin 28), |E_int 27 b|) ≤ E_int 27 27 := by decide
-
+set_option maxHeartbeats 0 in
 private lemma E_int_dd (a : Fin 28) :
     (∑ b ∈ Finset.univ.erase a, |E_int a b|) ≤ E_int a a := by
-  match a with
-  | ⟨0, _⟩ => exact dd_row_0
-  | ⟨1, _⟩ => exact dd_row_1
-  | ⟨2, _⟩ => exact dd_row_2
-  | ⟨3, _⟩ => exact dd_row_3
-  | ⟨4, _⟩ => exact dd_row_4
-  | ⟨5, _⟩ => exact dd_row_5
-  | ⟨6, _⟩ => exact dd_row_6
-  | ⟨7, _⟩ => exact dd_row_7
-  | ⟨8, _⟩ => exact dd_row_8
-  | ⟨9, _⟩ => exact dd_row_9
-  | ⟨10, _⟩ => exact dd_row_10
-  | ⟨11, _⟩ => exact dd_row_11
-  | ⟨12, _⟩ => exact dd_row_12
-  | ⟨13, _⟩ => exact dd_row_13
-  | ⟨14, _⟩ => exact dd_row_14
-  | ⟨15, _⟩ => exact dd_row_15
-  | ⟨16, _⟩ => exact dd_row_16
-  | ⟨17, _⟩ => exact dd_row_17
-  | ⟨18, _⟩ => exact dd_row_18
-  | ⟨19, _⟩ => exact dd_row_19
-  | ⟨20, _⟩ => exact dd_row_20
-  | ⟨21, _⟩ => exact dd_row_21
-  | ⟨22, _⟩ => exact dd_row_22
-  | ⟨23, _⟩ => exact dd_row_23
-  | ⟨24, _⟩ => exact dd_row_24
-  | ⟨25, _⟩ => exact dd_row_25
-  | ⟨26, _⟩ => exact dd_row_26
-  | ⟨27, _⟩ => exact dd_row_27
-  | ⟨_ + 28, h⟩ => exact absurd h (by omega)
+  fin_cases a <;> decide
 
 private lemma E_int_symm (a b : Fin 28) : E_int a b = E_int b a := by
   unfold E_int M_int G_int

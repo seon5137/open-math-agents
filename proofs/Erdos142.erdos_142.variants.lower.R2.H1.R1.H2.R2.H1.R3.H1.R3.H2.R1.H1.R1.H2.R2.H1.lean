@@ -98,79 +98,9 @@ private def RowValid (q : ℕ) : Prop :=
 
 private instance (q : ℕ) : Decidable (RowValid q) := by unfold RowValid; infer_instance
 
-private theorem checked_0 : RowValid 0 := by decide +kernel
-private theorem checked_1 : RowValid 1 := by decide +kernel
-private theorem checked_2 : RowValid 2 := by decide +kernel
-private theorem checked_3 : RowValid 3 := by decide +kernel
-private theorem checked_4 : RowValid 4 := by decide +kernel
-private theorem checked_5 : RowValid 5 := by decide +kernel
-private theorem checked_6 : RowValid 6 := by decide +kernel
-private theorem checked_7 : RowValid 7 := by decide +kernel
-private theorem checked_8 : RowValid 8 := by decide +kernel
-private theorem checked_9 : RowValid 9 := by decide +kernel
-private theorem checked_10 : RowValid 10 := by decide +kernel
-private theorem checked_11 : RowValid 11 := by decide +kernel
-private theorem checked_12 : RowValid 12 := by decide +kernel
-private theorem checked_13 : RowValid 13 := by decide +kernel
-private theorem checked_14 : RowValid 14 := by decide +kernel
-private theorem checked_15 : RowValid 15 := by decide +kernel
-private theorem checked_16 : RowValid 16 := by decide +kernel
-private theorem checked_17 : RowValid 17 := by decide +kernel
-private theorem checked_18 : RowValid 18 := by decide +kernel
-private theorem checked_19 : RowValid 19 := by decide +kernel
-private theorem checked_20 : RowValid 20 := by decide +kernel
-private theorem checked_21 : RowValid 21 := by decide +kernel
-private theorem checked_22 : RowValid 22 := by decide +kernel
-private theorem checked_23 : RowValid 23 := by decide +kernel
-private theorem checked_24 : RowValid 24 := by decide +kernel
-private theorem checked_25 : RowValid 25 := by decide +kernel
-private theorem checked_26 : RowValid 26 := by decide +kernel
-private theorem checked_27 : RowValid 27 := by decide +kernel
-private theorem checked_28 : RowValid 28 := by decide +kernel
-private theorem checked_29 : RowValid 29 := by decide +kernel
-private theorem checked_30 : RowValid 30 := by decide +kernel
-private theorem checked_31 : RowValid 31 := by decide +kernel
-private theorem checked_32 : RowValid 32 := by decide +kernel
-private theorem checked_33 : RowValid 33 := by decide +kernel
-private theorem checked_34 : RowValid 34 := by decide +kernel
-
+set_option maxHeartbeats 0 in
 private theorem rowValid (q : ℕ) (hq : q < 35) : RowValid q := by
-  interval_cases q
-  · exact checked_0
-  · exact checked_1
-  · exact checked_2
-  · exact checked_3
-  · exact checked_4
-  · exact checked_5
-  · exact checked_6
-  · exact checked_7
-  · exact checked_8
-  · exact checked_9
-  · exact checked_10
-  · exact checked_11
-  · exact checked_12
-  · exact checked_13
-  · exact checked_14
-  · exact checked_15
-  · exact checked_16
-  · exact checked_17
-  · exact checked_18
-  · exact checked_19
-  · exact checked_20
-  · exact checked_21
-  · exact checked_22
-  · exact checked_23
-  · exact checked_24
-  · exact checked_25
-  · exact checked_26
-  · exact checked_27
-  · exact checked_28
-  · exact checked_29
-  · exact checked_30
-  · exact checked_31
-  · exact checked_32
-  · exact checked_33
-  · exact checked_34
+  interval_cases q <;> decide +kernel
 
 private theorem small_cert {p : ℕ} (hp : p.Prime) (hodd : 2 < p) (hlt : p < 2187) :
     scale ^ 3 ≤ rounded p ^ 3 * base p ^ 2 := by
@@ -836,7 +766,6 @@ theorem card_le_primitive
 
 end PrimitiveUnion
 
-
 namespace PrimitiveArithmetic
 open scoped Classical
 
@@ -912,6 +841,5 @@ theorem primitive_count (N : ℕ) (A : Finset ℕ) (hN : 0 < N) (hA : A ⊆ Icc 
     exact hodd p (Finset.mem_filter.mpr ⟨hp, hp', by omega⟩)
 
 end PrimitiveArithmetic
-
 
 theorem OMA.solution : OMA.R_Erdos142_erdos_142_variants_lower_R2_H1_R1_H2_R2_H1_R3_H1_R3_H2_R1_H1_R1_H2_R2.H1 := PrimitiveArithmetic.primitive_count

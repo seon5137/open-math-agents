@@ -321,41 +321,13 @@ private def rootState : State := (1,0,0)
 private def group (i : ℕ) := (((fringe 7 rootState).drop (4*i)).take 4)
 private def passed (i : ℕ) := (group i).all fun t => !(dfs 19 t)
 
-private theorem group0 : passed 0 = true := by decide +kernel
-private theorem group1 : passed 1 = true := by decide +kernel
-private theorem group2 : passed 2 = true := by decide +kernel
-private theorem group3 : passed 3 = true := by decide +kernel
-private theorem group4 : passed 4 = true := by decide +kernel
-private theorem group5 : passed 5 = true := by decide +kernel
-private theorem group6 : passed 6 = true := by decide +kernel
-private theorem group7 : passed 7 = true := by decide +kernel
-private theorem group8 : passed 8 = true := by decide +kernel
-private theorem group9 : passed 9 = true := by decide +kernel
-private theorem group10 : passed 10 = true := by decide +kernel
-private theorem group11 : passed 11 = true := by decide +kernel
-private theorem group12 : passed 12 = true := by decide +kernel
-private theorem group13 : passed 13 = true := by decide +kernel
-private theorem group14 : passed 14 = true := by decide +kernel
-private theorem group15 : passed 15 = true := by decide +kernel
-private theorem group16 : passed 16 = true := by decide +kernel
-private theorem group17 : passed 17 = true := by decide +kernel
-private theorem group18 : passed 18 = true := by decide +kernel
-private theorem group19 : passed 19 = true := by decide +kernel
-private theorem group20 : passed 20 = true := by decide +kernel
-private theorem group21 : passed 21 = true := by decide +kernel
-private theorem group22 : passed 22 = true := by decide +kernel
-private theorem group23 : passed 23 = true := by decide +kernel
-private theorem group24 : passed 24 = true := by decide +kernel
-private theorem group25 : passed 25 = true := by decide +kernel
-private theorem group26 : passed 26 = true := by decide +kernel
-private theorem group27 : passed 27 = true := by decide +kernel
-private theorem group28 : passed 28 = true := by decide +kernel
+set_option maxHeartbeats 0 in
 private theorem checked : dfs 26 (1,0,0) = false := by
   have cover : fringe 7 rootState = (List.range 29).flatMap group := by decide +kernel
   have all : (List.range 29).all passed = true := by
-    have hr : List.range 29 = [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28] := by decide
-    rw [hr]
-    simp only [List.all_cons,List.all_nil,group0,group1,group2,group3,group4,group5,group6,group7,group8,group9,group10,group11,group12,group13,group14,group15,group16,group17,group18,group19,group20,group21,group22,group23,group24,group25,group26,group27,group28,Bool.true_and]
+    simp only [List.all_eq_true, List.mem_range]
+    intro i hi
+    interval_cases i <;> decide +kernel
   apply Bool.eq_false_iff.mpr
   intro hh
   obtain ⟨t,ht,hd⟩ := cut 7 19 (by decide) rootState hh

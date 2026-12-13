@@ -220,7 +220,6 @@ theorem abundance_bound {T : Finset ℕ} {C b : ℕ} (hC : 0 < C)
           · norm_num)) (by positivity [nonnegfee.trans (fee_prod fs T), value_ge (weight_ge t) C])
     _ = _ := by ring
 
-
 def smallPrimes : List ℕ := [2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97,101,103,107,109,113,127,131,137,139]
 
 def pick (n : ℕ) : List ℕ → Option ℕ
@@ -399,7 +398,6 @@ theorem numeric_sound {t fs deny p} (hp : p≤20000) (h : numericCheck t fs deny
   field_simp
   exact_mod_cast hb
 
-
 def table : ℕ → Option ℕ
   | 31 => some 17044726
   | 37 => some 13908509
@@ -464,61 +462,6 @@ theorem scan_ok {i k : ℕ} (h : scan i k = true) :
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem scan0 : scan 0 250 = true := by decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem scan1 : scan 250 250 = true := by decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem scan2 : scan 500 250 = true := by decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem scan3 : scan 750 250 = true := by decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem scan4 : scan 1000 250 = true := by decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem scan5 : scan 1250 250 = true := by decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem scan6 : scan 1500 250 = true := by decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem scan7 : scan 1750 250 = true := by decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem scan8 : scan 2000 250 = true := by decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem scan9 : scan 2250 250 = true := by decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem scan10 : scan 2500 250 = true := by decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem scan11 : scan 2750 250 = true := by decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem scan12 : scan 3000 250 = true := by decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem scan13 : scan 3250 250 = true := by decide +kernel
-
-
 theorem localProof (p : ℕ) (hb : p ≤ 20000) : localTest table fees deny p := by
   intro hp allow
   have hden : excluded p = false ∧ (p+1)%3 ≠ 0 := by simpa [deny] using allow
@@ -541,21 +484,7 @@ theorem localProof (p : ℕ) (hb : p ≤ 20000) : localTest table fees deny p :=
   have eq : 6*(p/6)+1 = p := by omega
   have blocks : ∀ b : Fin 14, scan (b.val*250) 250 = true := by
     intro b
-    fin_cases b
-    · exact scan0
-    · exact scan1
-    · exact scan2
-    · exact scan3
-    · exact scan4
-    · exact scan5
-    · exact scan6
-    · exact scan7
-    · exact scan8
-    · exact scan9
-    · exact scan10
-    · exact scan11
-    · exact scan12
-    · exact scan13
+    fin_cases b <;> decide +kernel
 
   let v := p/6
   have bv : v/250<14 := by dsimp [v]; omega

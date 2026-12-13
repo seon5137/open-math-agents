@@ -57,69 +57,18 @@ private theorem checkRange_sound (start len k : ℕ) (hk : start ≤ k)
 private theorem factorialBound : Nat.factorial 399 < splitBase 10 :=
   Nat.le_of_ble_eq_true (by rfl)
 
-private theorem checked0 : checkRange 0 20 = true := by rfl
-
-private theorem checked20 : checkRange 20 20 = true := by rfl
-
-private theorem checked40 : checkRange 40 20 = true := by rfl
-
-private theorem checked60 : checkRange 60 20 = true := by rfl
-
-private theorem checked80 : checkRange 80 20 = true := by rfl
-
-private theorem checked100 : checkRange 100 20 = true := by rfl
-
-private theorem checked120 : checkRange 120 20 = true := by rfl
-
-private theorem checked140 : checkRange 140 20 = true := by rfl
-
-private theorem checked160 : checkRange 160 20 = true := by rfl
-
-private theorem checked180 : checkRange 180 20 = true := by rfl
-
-private theorem checked200 : checkRange 200 20 = true := by rfl
-
-private theorem checked220 : checkRange 220 20 = true := by rfl
-
-private theorem checked240 : checkRange 240 20 = true := by rfl
-
-private theorem checked260 : checkRange 260 20 = true := by rfl
-
-private theorem checked280 : checkRange 280 20 = true := by rfl
-
-private theorem checked300 : checkRange 300 20 = true := by rfl
-
-private theorem checked320 : checkRange 320 20 = true := by rfl
-
-private theorem checked340 : checkRange 340 20 = true := by rfl
-
-private theorem checked360 : checkRange 360 20 = true := by rfl
-
-private theorem checked380 : checkRange 380 20 = true := by rfl
+set_option maxHeartbeats 0 in
+private theorem qa (j : ℕ) (h : j < 10) : checkRange (j * 20) 20 = true := by
+  interval_cases j <;> rfl
+set_option maxHeartbeats 0 in
+private theorem qb (j : ℕ) (h1 : 10 ≤ j) (h2 : j < 20) : checkRange (j * 20) 20 = true := by
+  interval_cases j <;> rfl
 
 private theorem allBlocksChecked (b : ℕ) (hb : b < 20) :
     checkRange (b * 20) 20 = true := by
-  interval_cases b
-  · exact checked0
-  · exact checked20
-  · exact checked40
-  · exact checked60
-  · exact checked80
-  · exact checked100
-  · exact checked120
-  · exact checked140
-  · exact checked160
-  · exact checked180
-  · exact checked200
-  · exact checked220
-  · exact checked240
-  · exact checked260
-  · exact checked280
-  · exact checked300
-  · exact checked320
-  · exact checked340
-  · exact checked360
-  · exact checked380
+  rcases Nat.lt_or_ge b 10 with h1 | h1
+  · exact qa _ h1
+  exact qb _ h1 (by omega)
 
 end
 
