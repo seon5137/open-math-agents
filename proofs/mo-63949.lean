@@ -1,17 +1,6 @@
 import OMAStatements.S_mo_63949
 
-theorem OMA.solution : type_of% @OMA.S_mo_63949.main := by
-  intro p x hpx
-  have hloc : ∀ z, p < z → deriv (fun z : ℝ => |z - p|) z = 1 := by
-    intro z hz
-    have h : (fun z : ℝ => |z - p|) =ᶠ[nhds z] (fun z => z - p) := by
-      filter_upwards [lt_mem_nhds hz] with w hw
-      rw [abs_of_pos (by linarith)]
-    rw [h.deriv_eq]
-    simp
-  refine ⟨hloc x hpx, ?_⟩
-  have h2 : deriv (fun z : ℝ => |z - p|) =ᶠ[nhds x] (fun _ => (1:ℝ)) := by
-    filter_upwards [lt_mem_nhds hpx] with w hw
-    exact hloc w hw
-  rw [h2.deriv_eq]
-  simp
+theorem OMA.solution : type_of% @OMA.S_mo_63949.main := fun p x h => by
+  have e : ∀ y, p < y → deriv (fun z => |z - p|) y = 1 := fun y hy => by
+    rw [Filter.EventuallyEq.deriv_eq (f := fun z => z - p) ((eventually_gt_nhds hy).mono fun z hz => abs_of_pos (sub_pos.2 hz))]; simp
+  exact ⟨e x h, by rw [Filter.EventuallyEq.deriv_eq (f := fun _ => 1) ((eventually_gt_nhds h).mono e)]; simp⟩
