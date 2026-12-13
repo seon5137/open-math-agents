@@ -1,38 +1,11 @@
 import OMAStatements.S_mo_466820
 import Mathlib
 
-/-!
-If `X' = -X/t` on the positive half-line then `t * X t` has zero derivative there, hence is
-constant on the (open, connected) half-line, so `X t = X 1 / t`. Conversely `c / t` has derivative
-`-c / t^2 = -(c / t) / t`, and `X` agrees with it near every positive `t`.
--/
-
-theorem OMA.solution : type_of% @OMA.S_mo_466820.main := by
-  intro X
-  constructor
-  · intro h
-    have hY : ∀ t : ℝ, 0 < t → HasDerivAt (fun t => t * X t) 0 t := by
-      intro t ht
-      have h1 := (hasDerivAt_id t).mul (h t ht)
-      have h2 : (1 : ℝ) * X t + t * (-(X t) / t) = 0 := by
-        linear_combination (-(X t)) * (mul_inv_cancel₀ ht.ne')
-      exact h1.congr_deriv h2
-    have hconst : ∀ t : ℝ, 0 < t → t * X t = 1 * X 1 := by
-      intro t ht
-      exact isOpen_Ioi.is_const_of_deriv_eq_zero (s := Set.Ioi (0 : ℝ)) (f := fun t => t * X t)
-        isPreconnected_Ioi
-        (fun x hx => (hY x hx).differentiableAt.differentiableWithinAt)
-        (fun x hx => (hY x hx).deriv) (Set.mem_Ioi.mpr ht)
-        (Set.mem_Ioi.mpr one_pos)
-    refine ⟨X 1, fun t ht => ?_⟩
+theorem OMA.solution : type_of% @OMA.S_mo_466820.main := fun X => ⟨fun h => ⟨X 1, fun t ht => by
+    have hY x (hx : 0 < x) : HasDerivAt (fun t => t * X t) 0 x :=
+      ((hasDerivAt_id' x).mul (h x hx)).congr_deriv (by linear_combination -X x * mul_inv_cancel₀ hx.ne')
     rw [eq_div_iff ht.ne']
-    linear_combination hconst t ht
-  · rintro ⟨c, hc⟩ t ht
-    have h2 := (hasDerivAt_inv ht.ne').const_mul c
-    have h3 : c * -(t ^ 2)⁻¹ = -(X t) / t := by
-      rw [hc t ht]
-      ring
-    refine (h2.congr_deriv h3).congr_of_eventuallyEq ?_
-    refine (eventually_gt_nhds ht).mono fun s hs => ?_
-    show X s = c * s⁻¹
-    rw [hc s hs, div_eq_mul_inv]
+    linear_combination isOpen_Ioi.is_const_of_deriv_eq_zero isPreconnected_Ioi
+      (fun x hx => (hY x hx).differentiableAt.differentiableWithinAt) (fun x hx => (hY x hx).deriv) ht (Set.mem_Ioi.2 one_pos)⟩,
+  fun ⟨c, hc⟩ t ht => (((hasDerivAt_inv ht.ne').const_mul c).congr_deriv (by rw [hc t ht]; ring)).congr_of_eventuallyEq
+    ((eventually_gt_nhds ht).mono fun s hs => by simp [hc s hs, div_eq_mul_inv])⟩

@@ -1,18 +1,8 @@
 import OMAStatements.S_mo_221236
 import Mathlib
 
-theorem OMA.solution : type_of% @OMA.S_mo_221236.main := by
-  intro κ _
-  by_contra hlt
-  rw [not_lt] at hlt
-  obtain ⟨s, hs, hcard⟩ := Order.exists_cof_eq (κ → ℕ)
-  have hle : Cardinal.mk s ≤ Cardinal.mk κ := hcard ▸ hlt
-  obtain ⟨e⟩ := hle
-  classical
-  let g : κ → ℕ := fun k => if h : ∃ x : s, e x = k then (Classical.choose h).1 k + 1 else 0
-  obtain ⟨b, hb, hgb⟩ := hs g
-  have hk : ∃ x : s, e x = e ⟨b, hb⟩ := ⟨⟨b, hb⟩, rfl⟩
-  have hx : Classical.choose hk = ⟨b, hb⟩ := e.injective (Classical.choose_spec hk)
-  have := hgb (e ⟨b, hb⟩)
-  simp only [g, dif_pos hk, hx] at this
-  omega
+theorem OMA.solution : type_of% @OMA.S_mo_221236.main := fun κ _ => not_le.1 fun h => by
+  obtain ⟨s, hs, hc⟩ := Order.exists_cof_eq (κ → ℕ)
+  obtain ⟨e⟩ : Cardinal.mk s ≤ Cardinal.mk κ := hc ▸ h
+  obtain ⟨b, hb, hgb⟩ := hs (Function.extend e (fun x => x.1 (e x) + 1) 0)
+  simpa [e.injective.extend_apply] using hgb (e ⟨b, hb⟩)

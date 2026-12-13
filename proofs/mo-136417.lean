@@ -1,33 +1,15 @@
 import OMAStatements.S_mo_136417
 import Mathlib
 
-theorem OMA.solution : type_of% @OMA.S_mo_136417.main := by
-  intro G _ _
-  constructor
-  · rintro ⟨hnt, hsub⟩
-    have h1 : Nat.card G ≠ 1 := by
-      have := (Finite.one_lt_card_iff_nontrivial (α := G)).2 hnt
-      omega
-    obtain ⟨p, hp, hdvd⟩ := Nat.exists_prime_and_dvd h1
-    haveI : Fact p.Prime := ⟨hp⟩
+
+theorem OMA.solution : type_of% @OMA.S_mo_136417.main := fun G _ _ => ⟨fun ⟨hnt, hsub⟩ => by
+    obtain ⟨p, hp, hdvd⟩ := Nat.exists_prime_and_dvd (Finite.one_lt_card_iff_nontrivial.2 hnt).ne'
+    have := Fact.mk hp
     obtain ⟨g, hg⟩ := exists_prime_orderOf_dvd_card' p hdvd
-    have hg1 : g ≠ 1 := by
-      rintro rfl
-      rw [orderOf_one] at hg
-      exact hp.one_lt.ne hg
-    have htop : Subgroup.zpowers g = ⊤ := by
-      rcases hsub (Subgroup.zpowers g) with h | h
-      · exact absurd (Subgroup.zpowers_eq_bot.1 h) hg1
-      · exact h
-    have hcard : Nat.card G = p := by
-      rw [← hg, ← Nat.card_zpowers, htop, Subgroup.card_top]
-    refine ⟨p, hp, ⟨mulEquivOfPrimeCardEq hcard ?_⟩⟩
-    simp
-  · rintro ⟨p, hp, ⟨e⟩⟩
-    haveI : Fact p.Prime := ⟨hp⟩
-    have hcard : Nat.card G = p := by
-      rw [Nat.card_congr e.toEquiv]; simp
-    haveI : Fact (Nat.card G).Prime := ⟨hcard ▸ hp⟩
-    refine ⟨?_, fun H => H.eq_bot_or_eq_top_of_prime_card⟩
-    rw [← Finite.one_lt_card_iff_nontrivial, hcard]
-    exact hp.one_lt
+    refine ⟨p, hp, ⟨mulEquivOfPrimeCardEq (p := p) ?_ (by simp)⟩⟩
+    rw [← hg, ← Nat.card_zpowers, (hsub (Subgroup.zpowers g)).resolve_left fun h => hp.ne_one (by simp_all [Subgroup.zpowers_eq_bot]), Subgroup.card_top],
+  fun ⟨p, hp, ⟨e⟩⟩ => by
+    have := Fact.mk hp
+    have hc : Nat.card G = p := by rw [Nat.card_congr e.toEquiv]; simp
+    have : Fact (Nat.card G).Prime := ⟨hc ▸ hp⟩
+    exact ⟨Finite.one_lt_card_iff_nontrivial.1 (hc ▸ hp.one_lt), fun H => H.eq_bot_or_eq_top_of_prime_card⟩⟩
